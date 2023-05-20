@@ -1,0 +1,35 @@
+#define IDD_DLG1 1000
+#define IDC_LST1 1001
+#define IDR_MENU 10000
+#define IDM_ 10001
+#define IDM_ 10002
+#define IDM_ 10003
+#define IDM_ 10004
+#define IDM_ 10005
+#define IDM_ 10006
+#define IDM_ 10007
+IDD_DLG1 DIALOGEX 6,5,447,128
+LANGUAGE 25,1
+CAPTION "K@Z@K Compressing 1.0"
+FONT 8,"@Arial Unicode MS",400,0,204
+CLASS "MAIN"
+MENU IDR_MENU
+STYLE 0x10CF0800
+BEGIN
+  CONTROL "",IDC_LST1,"ListBox",0x50310141,0,0,448,128,0x00000200
+END
+IDR_MENU MENU
+LANGUAGE 25,1
+BEGIN
+  MENUITEM "Открыть",IDM_
+  MENUITEM "Архивировать",IDM_
+  MENUITEM "Извлечь",IDM_
+  POPUP "Справка"
+  BEGIN
+    MENUITEM "Справка",IDM_
+    MENUITEM SEPARATOR
+    MENUITEM "О программе",IDM_
+  END
+END
+ID_ICON1 ICON DISCARDABLE "K@Z@K_Compressing1.ico"
+ID_ICON2 ICON DISCARDABLE "K@Z@K_Compressing2.ico"

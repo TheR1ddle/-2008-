@@ -1,0 +1,74 @@
+Turbo Assembler	 Version 5.3	    01-01-97 00:58:32	    Page 1
+MesBox.asm
+
+
+
+      1					 .386
+      2	00000000			 .model	flat, stdcall
+      3
+      4					 includelib	 import32.lib
+      5
+      6					 extrn	 MessageBoxA:PROC
+      7					 extrn	 ExitProcess:PROC
+      8
+      9	00000000			 .data
+     10	00000000  DF 20	F3 F7 F3 F1 FC+	 mesbox_text	 db 'Я учусь программировать в Windows!',0
+     11		  20 EF	F0 EE E3 F0 E0+
+     12		  EC EC	E8 F0 EE E2 E0+
+     13		  F2 FC	20 E2 20 57 69+
+     14		  6E 64	6F 77 73 21 00
+     15	00000023  C7 E0	E3 EE EB EE E2+	 mesbox_title	 db 'Заголовок окошка MessageBox',0
+     16		  EE EA	20 EE EA EE F8+
+     17		  EA E0	20 4D 65 73 73+
+     18		  61 67	65 42 6F 78 00
+     19
+     20	0000003F			 .code
+     21	00000000			 start:
+     22						 ; Загрузка в стек параметров (задом на	перёд),	как в C/C++:
+     23	00000000  6A 00				 push	 0 ; Стиль окна	(UINT uType) - по умолчанию
+     24	00000002  68 00000023r			 push	 offset	mesbox_title ; адрес заголовка окна (LPCTSTR lpCaption)
+     25	00000007  68 00000000r			 push	 offset	mesbox_text  ; адрес выводимого	текста (LPCTSTR	lpText)
+     26	0000000C  6A 00				 push	 0 ; HWND hWnd=0 - владельца нашего окна НЕТ
+     27						 ; Вызов функции MessageBox
+     28	0000000E  E8 00000000e			 call	 MessageBoxA
+     29	00000013  6A 00				 push	 0 ; Завершающий код для всех потоков (UINT uExitCode)
+     30	00000015  E8 00000000e			 call	 ExitProcess
+     31	0000001A			 ends
+     32					 end	 start
+Turbo Assembler	 Version 5.3	    01-01-97 00:58:32	    Page 2
+Symbol Table
+
+
+
+
+Symbol Name			  Type	 Value
+
+??date				  Text	 "01-01-97"
+??filename			  Text	 "MesBox  "
+??time				  Text	 "00:58:32"
+??version			  Number 0503
+@32Bit				  Text	 1
+@CodeSize			  Text	 0
+@Cpu				  Text	 0F0FH
+@DataSize			  Text	 0
+@FileName			  Text	 MesBox
+@Interface			  Text	 003h
+@Model				  Text	 1
+@WordSize			  Text	 4
+@code				  Text	 FLAT
+@curseg				  Text	 _TEXT
+@data				  Text	 FLAT
+@stack				  Text	 FLAT
+ExitProcess			  Near32 ----:---- Extern
+MessageBoxA			  Near32 ----:---- Extern
+mesbox_text			  Byte	 FLAT:0000
+mesbox_title			  Byte	 FLAT:0023
+start				  Near32 FLAT:0000
+
+Groups & Segments		  Bit Size Align  Combine Class
+
+DGROUP				  Group
+  _DATA				  32  003F Dword  Public  DATA
+FLAT				  Group
+_TEXT				  32  001A Dword  Public  CODE
+
