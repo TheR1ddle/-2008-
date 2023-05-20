@@ -1,4 +1,4 @@
-unit MainWin;
+п»їunit MainWin;
 interface
 uses
   Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
@@ -80,11 +80,11 @@ begin
   SndOk:=true; AnimOk:=true;
   kol_y:=0; kol_v:=0; kol_sbr:=0; You_vin:=0; Comp_vin:=0;
   SetSbros:=[];
-  
+
   Screen.Cursors[1]:=LoadCursor(HInstance,'C1');
   Screen.Cursors[2]:=LoadCursor(HInstance,'C2');
 
-  CompImg:=TBitmap.Create; //Холст для рисования
+  CompImg:=TBitmap.Create; //РҐРѕР»СЃС‚ РґР»СЏ СЂРёСЃРѕРІР°РЅРёСЏ
   with CompImg.Canvas.Font do
   begin
     Name:='Times New Roman';
@@ -93,18 +93,18 @@ begin
 
   try
     FonImg:=TBitmap.Create;
-    FonImg.LoadFromFile('Desk.bmp'); //фоновый рисунок
+    FonImg.LoadFromFile('Desk.bmp'); //С„РѕРЅРѕРІС‹Р№ СЂРёСЃСѓРЅРѕРє
   except
     FonImg.Free;
     FonImg:=nil;
-    ShowMessage('Не найден рисунок фона - файл "Desk.bmp"');
+    ShowMessage('РќРµ РЅР°Р№РґРµРЅ СЂРёСЃСѓРЅРѕРє С„РѕРЅР° - С„Р°Р№Р» "Desk.bmp"');
   end;
 
   with CompImg do
   begin
     Width:=ClientWidth;
     Height:=ClientHeight-MsgPanel.Height;
-//    OutFon; OutText('"Дураки"');
+//    OutFon; OutText('"Р”СѓСЂР°РєРё"');
   end;
 
   OblozImg:=TBitmap.Create;  OblozImg.Transparent:=true;
@@ -115,13 +115,13 @@ begin
 
   for i:=1 to 36 do
   begin
-    Karta[i]:=TCardImg.Create(Self); //создаём объекты
+    Karta[i]:=TCardImg.Create(Self); //СЃРѕР·РґР°С‘Рј РѕР±СЉРµРєС‚С‹
     with Karta[i] do
     begin
-      Parent:=Self;    //Установка родителя
+      Parent:=Self;    //РЈСЃС‚Р°РЅРѕРІРєР° СЂРѕРґРёС‚РµР»СЏ
       Cursor:=1;
       Hide;
-      OnClick:=Vibor;  //нажатие кнопки
+      OnClick:=Vibor;  //РЅР°Р¶Р°С‚РёРµ РєРЅРѕРїРєРё
       Nomer:=i;
     end;
   end;
@@ -133,7 +133,7 @@ begin
   end;
 
   if not RandMI.Checked then K1MIClick(Application);
-  OutText('"Дураки"');
+  OutText('"Р”СѓСЂР°РєРё"');
 end;
 procedure TMainFrm.Izobr;
 var
@@ -146,14 +146,14 @@ begin
     l:=10;
 
     if kol_v>6 then delta:=round((490-CardW-l)/kol_v) else delta:=80;
-    for i:=1 to kol_v do   //отображение карт компа
+    for i:=1 to kol_v do   //РѕС‚РѕР±СЂР°Р¶РµРЅРёРµ РєР°СЂС‚ РєРѕРјРїР°
     begin
       Draw(l,5,OblozImg);
       inc(l,delta);
     end;
-    if ostalos>0 then      //отображение колоды
+    if ostalos>0 then      //РѕС‚РѕР±СЂР°Р¶РµРЅРёРµ РєРѕР»РѕРґС‹
     begin
-      DrawCard(490,5,Koloda[1],CompImg.Canvas);  //козырная карта
+      DrawCard(490,5,Koloda[1],CompImg.Canvas);  //РєРѕР·С‹СЂРЅР°СЏ РєР°СЂС‚Р°
       if ostalos>1 then
       for i:=1 to ostalos-1 do Draw(510+(i-1)*2,5+i*2,OblozImg);
     end;
@@ -168,14 +168,14 @@ begin
   for i:=1 to 36 do
   if Kar=Karta[i] then
   begin
-    if Karta[i].Top=h1 then  //если карта уже приподнята
+    if Karta[i].Top=h1 then  //РµСЃР»Рё РєР°СЂС‚Р° СѓР¶Рµ РїСЂРёРїРѕРґРЅСЏС‚Р°
     begin
       MyDblClick(Kar);
       exit;
     end
-    else Karta[i].Top:=h1; //приподнимаем карту
+    else Karta[i].Top:=h1; //РїСЂРёРїРѕРґРЅРёРјР°РµРј РєР°СЂС‚Сѓ
   end
-  else if i in Set1 then Karta[i].Top:=h2; //отпускаем карту
+  else if i in Set1 then Karta[i].Top:=h2; //РѕС‚РїСѓСЃРєР°РµРј РєР°СЂС‚Сѓ
 end;
 procedure TMainFrm.FormDestroy(Sender: TObject);
 var
@@ -218,8 +218,8 @@ var
 begin
   if RandMI.Checked then K1MIClick(Application);
 
-  for i:=1 to 36 do Koloda[i]:=i; //установка по порядку
-  for i:=36 downto 1 do //замес массива
+  for i:=1 to 36 do Koloda[i]:=i; //СѓСЃС‚Р°РЅРѕРІРєР° РїРѕ РїРѕСЂСЏРґРєСѓ
+  for i:=36 downto 1 do //Р·Р°РјРµСЃ РјР°СЃСЃРёРІР°
   begin
     nom:=random(i)+1;
     k:=Koloda[nom];
@@ -251,7 +251,7 @@ var
   i,j,KolKart:byte;
   SbrSet,mno:set36;
 begin
-  KolKart:=kol_y-1; //сколько карт можно добавить игроку
+  KolKart:=kol_y-1; //СЃРєРѕР»СЊРєРѕ РєР°СЂС‚ РјРѕР¶РЅРѕ РґРѕР±Р°РІРёС‚СЊ РёРіСЂРѕРєСѓ
   SbrSet:=[];
   for j:=1 to kol_sbr do
   begin
@@ -273,7 +273,7 @@ begin
   end;
   if SndOk then PlaySound('Comp.wav',0,SND_SYNC);
   kol_sbr:=0;
-  if AddKart(true) then CompHod;  //Ход компа
+  if AddKart(true) then CompHod;  //РҐРѕРґ РєРѕРјРїР°
 end;
 procedure AddComp;
 var
@@ -290,10 +290,10 @@ begin
 end;
 begin
   case OkBtn.Tag of
-    0:StartMIClick(Sender);           //новая игра
-    1:if AddKart(false) then CompHod; //бито, передача хода компу
-    2:Bery;                           //беру
-    3:AddComp;                        //всё - комп берёт
+    0:StartMIClick(Sender);           //РЅРѕРІР°СЏ РёРіСЂР°
+    1:if AddKart(false) then CompHod; //Р±РёС‚Рѕ, РїРµСЂРµРґР°С‡Р° С…РѕРґР° РєРѕРјРїСѓ
+    2:Bery;                           //Р±РµСЂСѓ
+    3:AddComp;                        //РІСЃС‘ - РєРѕРјРї Р±РµСЂС‘С‚
   end;
 end;
 procedure TMainFrm.MyDblClick(Kar: TObject);
@@ -303,12 +303,12 @@ var
   HodOk:boolean;
 procedure CompOtbiv;
 var
-  i,NomKar:byte;              
+  i,NomKar:byte;
 begin
   dec(dobav);
-  if OkBtn.Tag=3 then exit; //если комп берёт
+  if OkBtn.Tag=3 then exit; //РµСЃР»Рё РєРѕРјРї Р±РµСЂС‘С‚
   NomKar:=0;
-  if Sbros[kol_sbr] in SetKoz then //если последняя карта козырная
+  if Sbros[kol_sbr] in SetKoz then //РµСЃР»Рё РїРѕСЃР»РµРґРЅСЏСЏ РєР°СЂС‚Р° РєРѕР·С‹СЂРЅР°СЏ
   for i:=1 to 36 do
   begin
     if (i in Set2)and(i in SetKoz)and(i>Sbros[kol_sbr]) then
@@ -338,7 +338,7 @@ begin
     izobr;
     ClickSnd;
   end
-  else RefrPanel(3); //карт для отбивки нет, обновляем панель
+  else RefrPanel(3); //РєР°СЂС‚ РґР»СЏ РѕС‚Р±РёРІРєРё РЅРµС‚, РѕР±РЅРѕРІР»СЏРµРј РїР°РЅРµР»СЊ
 end;
 procedure AddSbros(NomKar:byte);
 begin
@@ -355,10 +355,10 @@ begin
   begin
     NomKar:=i;break;
   end;
-  if NomKar=0 then exit; //на всякий случай
+  if NomKar=0 then exit; //РЅР° РІСЃСЏРєРёР№ СЃР»СѓС‡Р°Р№
   case OkBtn.Tag of
-  1,3:begin       //ход или добавление
-        if kol_sbr=0 then    //первый ход
+  1,3:begin       //С…РѕРґ РёР»Рё РґРѕР±Р°РІР»РµРЅРёРµ
+        if kol_sbr=0 then    //РїРµСЂРІС‹Р№ С…РѕРґ
         begin
           AddSbros(NomKar);CompOtbiv;OkBtn.Show;
         end
@@ -373,13 +373,13 @@ begin
         end;
         if (dobav=0)or(kol_y=0) then OkBtn.Click;
       end;
-  2:begin  //отбивание игрока
+  2:begin  //РѕС‚Р±РёРІР°РЅРёРµ РёРіСЂРѕРєР°
       if Sbros[kol_sbr] in SetKoz then
         HodOk:=(NomKar>Sbros[kol_sbr])and(NomKar in SetKoz)
       else HodOk:=((NomKar>Sbros[kol_sbr])
                   and(NomKar mod 4=Sbros[kol_sbr] mod 4))
                   or(NomKar in SetKoz);
-      if HodOk then //если ход принят
+      if HodOk then //РµСЃР»Рё С…РѕРґ РїСЂРёРЅСЏС‚
       begin
         AddSbros(NomKar);CompHod;
       end;
@@ -405,9 +405,9 @@ end;
 begin
   if (kol_y=0)or(kol_v=0) then HodIgroka
   else
-  if kol_sbr=0 then      //первый ход
+  if kol_sbr=0 then      //РїРµСЂРІС‹Р№ С…РѕРґ
   begin
-    RefrPanel(2);        //обновляем панель
+    RefrPanel(2);        //РѕР±РЅРѕРІР»СЏРµРј РїР°РЅРµР»СЊ
     NomKar:=0;
     for i:=1 to 36 do
     if (i in Set2)and not(i in SetKoz) then
@@ -448,15 +448,15 @@ begin
     9..12: Result:=[9..12];  //8
     13..16:Result:=[13..16]; //9
     17..20:Result:=[17..20]; //10
-    21..24:Result:=[21..24]; //В
-    25..28:Result:=[25..28]; //К
-    29..32:Result:=[29..32]; //Д
-    33..36:Result:=[33..36]; //Т
+    21..24:Result:=[21..24]; //Р’
+    25..28:Result:=[25..28]; //Рљ
+    29..32:Result:=[29..32]; //Р”
+    33..36:Result:=[33..36]; //Рў
   end;
 end;
 procedure TMainFrm.FormPaint(Sender: TObject);
 begin
-  Canvas.Draw(0,0,CompImg); //выводим изображение на канву формы
+  Canvas.Draw(0,0,CompImg); //РІС‹РІРѕРґРёРј РёР·РѕР±СЂР°Р¶РµРЅРёРµ РЅР° РєР°РЅРІСѓ С„РѕСЂРјС‹
 end;
 procedure TMainFrm.AboutMIClick(Sender: TObject);
 begin
@@ -477,17 +477,17 @@ begin
   OkBtn.Tag:=k;OkBtn.Visible:=k<>1;
   case k of
     0:begin
-        s1:='Новая игра (F5)';s2:='Старт';
+        s1:='РќРѕРІР°СЏ РёРіСЂР° (F5)';s2:='РЎС‚Р°СЂС‚';
       end;
     1:begin
-        s1:='Ваш ход...';s2:='Бито';
-        dobav:=kol_v;  //сколько карт можно дать компу
+        s1:='Р’Р°С€ С…РѕРґ...';s2:='Р‘РёС‚Рѕ';
+        dobav:=kol_v;  //СЃРєРѕР»СЊРєРѕ РєР°СЂС‚ РјРѕР¶РЅРѕ РґР°С‚СЊ РєРѕРјРїСѓ
       end;
     2:begin
-        s1:='Ход противника. Отбивайтесь...';s2:='Беру';
+        s1:='РҐРѕРґ РїСЂРѕС‚РёРІРЅРёРєР°. РћС‚Р±РёРІР°Р№С‚РµСЃСЊ...';s2:='Р‘РµСЂСѓ';
       end;
     3:begin
-        s1:='Беру. Добавляйте...';s2:='Всё, нету...';
+        s1:='Р‘РµСЂСѓ. Р”РѕР±Р°РІР»СЏР№С‚Рµ...';s2:='Р’СЃС‘, РЅРµС‚Сѓ...';
       end;
   end;
   MsgPanel.Caption:=s1; OkBtn.Caption:=s2;
@@ -543,16 +543,16 @@ begin
   OutFon;
   if (kol_v=0)and(kol_y=0) then
   begin
-    OutText('Ничья!!!');nomer:=1;
+    OutText('РќРёС‡СЊСЏ!!!');nomer:=1;
   end
   else if kol_v=0 then
   begin
-    OutText('Проигрыш!!!');nomer:=2;inc(Comp_vin);
+    OutText('РџСЂРѕРёРіСЂС‹С€!!!');nomer:=2;inc(Comp_vin);
   end
   else
   with CompImg.Canvas do
   begin
-    OutText('Победа!!!');nomer:=3;inc(You_vin);
+    OutText('РџРѕР±РµРґР°!!!');nomer:=3;inc(You_vin);
     l:=10;
     if kol_v>6 then delta:=round((Width-CardW-l)/kol_v)
     else delta:=80;
@@ -564,7 +564,7 @@ begin
     end;
   end;
   OnPaint(Self);RefrPanel(0);
-  Caption:=format('Игра в "Дурака" ver.2.5 Счёт - %d:%d',[You_vin,Comp_vin]);
+  Caption:=format('РРіСЂР° РІ "Р”СѓСЂР°РєР°" ver.2.5 РЎС‡С‘С‚ - %d:%d',[You_vin,Comp_vin]);
   if SndOk then PlaySound(PChar('Snd0'+inttostr(nomer)+'.wav'),0,SND_ASYNC);
 end;
 begin

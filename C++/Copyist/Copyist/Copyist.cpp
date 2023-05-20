@@ -10,8 +10,8 @@ LRESULT CALLBACK WinProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			PostQuitMessage((int)wParam);
 			break;
 		case WM_CREATE:
-			// Создание кнопок
-			CreateWindowEx(0, _ClassButton, TEXT("Обзор"), WS_CHILD|BS_PUSHBUTTON|BS_MULTILINE|BS_CENTER|BS_VCENTER,
+			// РЎРѕР·РґР°РЅРёРµ РєРЅРѕРїРѕРє
+			CreateWindowEx(0, _ClassButton, TEXT("РћР±Р·РѕСЂ"), WS_CHILD|BS_PUSHBUTTON|BS_MULTILINE|BS_CENTER|BS_VCENTER,
 
 			break;
 		default:

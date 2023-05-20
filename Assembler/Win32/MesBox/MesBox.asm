@@ -1,5 +1,5 @@
 .386
-.model flat, stdcall 
+.model flat, stdcall
 
 includelib	import32.lib
 
@@ -7,19 +7,19 @@ extrn	MessageBoxA:PROC
 extrn	ExitProcess:PROC
 
 .data
-mesbox_text	db 'Я учусь программировать в Windows!',0
-mesbox_title	db 'Заголовок окошка MessageBox',0
+mesbox_text	db 'РЇ СѓС‡СѓСЃСЊ РїСЂРѕРіСЂР°РјРјРёСЂРѕРІР°С‚СЊ РІ Windows!',0
+mesbox_title	db 'Р—Р°РіРѕР»РѕРІРѕРє РѕРєРѕС€РєР° MessageBox',0
 
 .code
 start:
-	; Загрузка в стек параметров (задом на перёд), как в C/C++:
-	push	0 ; Стиль окна (UINT uType) - по умолчанию
-	push	offset mesbox_title ; адрес заголовка окна (LPCTSTR lpCaption)
-	push	offset mesbox_text  ; адрес выводимого текста (LPCTSTR lpText)
-	push	0 ; HWND hWnd=0 - владельца нашего окна НЕТ
-	; Вызов функции MessageBox
+	; Р—Р°РіСЂСѓР·РєР° РІ СЃС‚РµРє РїР°СЂР°РјРµС‚СЂРѕРІ (Р·Р°РґРѕРј РЅР° РїРµСЂС‘Рґ), РєР°Рє РІ C/C++:
+	push	0 ; РЎС‚РёР»СЊ РѕРєРЅР° (UINT uType) - РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
+	push	offset mesbox_title ; Р°РґСЂРµСЃ Р·Р°РіРѕР»РѕРІРєР° РѕРєРЅР° (LPCTSTR lpCaption)
+	push	offset mesbox_text  ; Р°РґСЂРµСЃ РІС‹РІРѕРґРёРјРѕРіРѕ С‚РµРєСЃС‚Р° (LPCTSTR lpText)
+	push	0 ; HWND hWnd=0 - РІР»Р°РґРµР»СЊС†Р° РЅР°С€РµРіРѕ РѕРєРЅР° РќР•Рў
+	; Р’С‹Р·РѕРІ С„СѓРЅРєС†РёРё MessageBox
 	call	MessageBoxA
-	push	0 ; Завершающий код для всех потоков (UINT uExitCode)
+	push	0 ; Р—Р°РІРµСЂС€Р°СЋС‰РёР№ РєРѕРґ РґР»СЏ РІСЃРµС… РїРѕС‚РѕРєРѕРІ (UINT uExitCode)
 	call	ExitProcess
 ends
 end	start

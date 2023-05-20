@@ -2,24 +2,24 @@
 //
 
 /*
-	Этот модуль предназначен для запуска из удалённого процесса.
-Когда эта библиотека подключена к процессу, она запускает дочерний поток
-и изменяет работу приложения.
+	Р­С‚РѕС‚ РјРѕРґСѓР»СЊ РїСЂРµРґРЅР°Р·РЅР°С‡РµРЅ РґР»СЏ Р·Р°РїСѓСЃРєР° РёР· СѓРґР°Р»С‘РЅРЅРѕРіРѕ РїСЂРѕС†РµСЃСЃР°.
+РљРѕРіРґР° СЌС‚Р° Р±РёР±Р»РёРѕС‚РµРєР° РїРѕРґРєР»СЋС‡РµРЅР° Рє РїСЂРѕС†РµСЃСЃСѓ, РѕРЅР° Р·Р°РїСѓСЃРєР°РµС‚ РґРѕС‡РµСЂРЅРёР№ РїРѕС‚РѕРє
+Рё РёР·РјРµРЅСЏРµС‚ СЂР°Р±РѕС‚Сѓ РїСЂРёР»РѕР¶РµРЅРёСЏ.
 */
 
 #include "stdafx.h"
 #include "InjectedLibrary.h"
 
-DWORD WINAPI ThreadMain(LPVOID lpParameter); // Главная функция птока
+DWORD WINAPI ThreadMain(LPVOID lpParameter); // Р“Р»Р°РІРЅР°СЏ С„СѓРЅРєС†РёСЏ РїС‚РѕРєР°
 
 
 #ifdef _MANAGED
 #pragma managed(push, off)
 #endif
 
-TCHAR name[255]; // буфер для хранения имени
-HMODULE hExtModule; // дескриптор загрузившего нас приложения
-DWORD ID_Thread; // дескриптор создаваемого потока
+TCHAR name[255]; // Р±СѓС„РµСЂ РґР»СЏ С…СЂР°РЅРµРЅРёСЏ РёРјРµРЅРё
+HMODULE hExtModule; // РґРµСЃРєСЂРёРїС‚РѕСЂ Р·Р°РіСЂСѓР·РёРІС€РµРіРѕ РЅР°СЃ РїСЂРёР»РѕР¶РµРЅРёСЏ
+DWORD ID_Thread; // РґРµСЃРєСЂРёРїС‚РѕСЂ СЃРѕР·РґР°РІР°РµРјРѕРіРѕ РїРѕС‚РѕРєР°
 
 BOOL APIENTRY DllMain( HMODULE hModule,
                        DWORD  ul_reason_for_call,
@@ -28,21 +28,21 @@ BOOL APIENTRY DllMain( HMODULE hModule,
 {
 	switch (ul_reason_for_call)
 	{
-	case DLL_PROCESS_ATTACH: // Если нас подключили... :)
-		// определим имя модуля, который содержит данный процесс
+	case DLL_PROCESS_ATTACH: // Р•СЃР»Рё РЅР°СЃ РїРѕРґРєР»СЋС‡РёР»Рё... :)
+		// РѕРїСЂРµРґРµР»РёРј РёРјСЏ РјРѕРґСѓР»СЏ, РєРѕС‚РѕСЂС‹Р№ СЃРѕРґРµСЂР¶РёС‚ РґР°РЅРЅС‹Р№ РїСЂРѕС†РµСЃСЃ
 		if (GetModuleFileName(NULL,(LPWCH)&name,(sizeof(TCHAR)/sizeof(name))) == 0){
-			MessageBox(NULL,(LPCWSTR)"GetModuleFileName",(LPCWSTR)"Ошибка в DLL_PROCESS_ATTACH",MB_OK); break;}
+			MessageBox(NULL,(LPCWSTR)"GetModuleFileName",(LPCWSTR)"РћС€РёР±РєР° РІ DLL_PROCESS_ATTACH",MB_OK); break;}
 
-		// определим дескриптор загрузившего нас модуля
+		// РѕРїСЂРµРґРµР»РёРј РґРµСЃРєСЂРёРїС‚РѕСЂ Р·Р°РіСЂСѓР·РёРІС€РµРіРѕ РЅР°СЃ РјРѕРґСѓР»СЏ
 		hExtModule = GetModuleHandle((LPCWSTR)&name);
-		if (hExtModule == 0){MessageBox(NULL,(LPCWSTR)"GetModuleHandle",(LPCWSTR)"Ошибка в DLL_PROCESS_ATTACH",MB_OK); break;}
+		if (hExtModule == 0){MessageBox(NULL,(LPCWSTR)"GetModuleHandle",(LPCWSTR)"РћС€РёР±РєР° РІ DLL_PROCESS_ATTACH",MB_OK); break;}
 
-		// запустим рабочий поток
+		// Р·Р°РїСѓСЃС‚РёРј СЂР°Р±РѕС‡РёР№ РїРѕС‚РѕРє
 		if (CreateThread(NULL,0,(LPTHREAD_START_ROUTINE)ThreadMain,hExtModule,0,&ID_Thread) == 0){
-			MessageBox(NULL,(LPCWSTR)"CreateThread",(LPCWSTR)"Ошибка в DLL_PROCESS_ATTACH",MB_OK); break;}
+			MessageBox(NULL,(LPCWSTR)"CreateThread",(LPCWSTR)"РћС€РёР±РєР° РІ DLL_PROCESS_ATTACH",MB_OK); break;}
 
 	case DLL_PROCESS_DETACH:
-		// завершим наш процесс
+		// Р·Р°РІРµСЂС€РёРј РЅР°С€ РїСЂРѕС†РµСЃСЃ
 
 		break;
 	}
@@ -53,7 +53,7 @@ BOOL APIENTRY DllMain( HMODULE hModule,
 #pragma managed(pop)
 #endif
 
-DWORD WINAPI ThreadMain(LPVOID lpParameter) // Главная функция птока
+DWORD WINAPI ThreadMain(LPVOID lpParameter) // Р“Р»Р°РІРЅР°СЏ С„СѓРЅРєС†РёСЏ РїС‚РѕРєР°
 {
 
 	return true;

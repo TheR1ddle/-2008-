@@ -1,4 +1,4 @@
-unit MainUnit;
+п»їunit MainUnit;
 
 interface
 
@@ -53,11 +53,11 @@ type
 
 var
   Form1: TForm1;
-  // Координаты где была нажата кнопка мыши
+  // РљРѕРѕСЂРґРёРЅР°С‚С‹ РіРґРµ Р±С‹Р»Р° РЅР°Р¶Р°С‚Р° РєРЅРѕРїРєР° РјС‹С€Рё
   mX, mY: Integer;
-  // Признак нажатия левой кнопки мыши (идёт процесс перетаскивания)
+  // РџСЂРёР·РЅР°Рє РЅР°Р¶Р°С‚РёСЏ Р»РµРІРѕР№ РєРЅРѕРїРєРё РјС‹С€Рё (РёРґС‘С‚ РїСЂРѕС†РµСЃСЃ РїРµСЂРµС‚Р°СЃРєРёРІР°РЅРёСЏ)
   P: boolean = false;
-  // Признак успешности запуска диолога "Save"
+  // РџСЂРёР·РЅР°Рє СѓСЃРїРµС€РЅРѕСЃС‚Рё Р·Р°РїСѓСЃРєР° РґРёРѕР»РѕРіР° "Save"
   OnInclude: boolean = false;
 
 implementation
@@ -101,7 +101,7 @@ end;
 procedure TForm1.FormShow(Sender: TObject);
 begin
   Form1.Canvas.Brush.Color := clBtnFace;
-  Application.Title := 'Тра-Ля-Ля';
+  Application.Title := 'РўСЂР°-Р›СЏ-Р›СЏ';
 end;
 
 procedure TForm1.FormMouseDown(Sender: TObject; Button: TMouseButton;

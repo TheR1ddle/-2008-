@@ -11,11 +11,11 @@ HINSTANCE hInst;								// current instance
 TCHAR szTitle[MAX_LOADSTRING];					// The title bar text
 TCHAR szWindowClass[MAX_LOADSTRING];			// the main window class name
 
-HDC hDC, hCDC;	// хэндл контекста устройства (окна) и совместимого контекста устройства
-HBITMAP hB;	// хэндл битмапа
-int x,y;	// текущая позиция точки
-bool per = true;	// направление перемещения (если true - по Y)
-RECT rect;	// границы клиентской области
+HDC hDC, hCDC;	// С…СЌРЅРґР» РєРѕРЅС‚РµРєСЃС‚Р° СѓСЃС‚СЂРѕР№СЃС‚РІР° (РѕРєРЅР°) Рё СЃРѕРІРјРµСЃС‚РёРјРѕРіРѕ РєРѕРЅС‚РµРєСЃС‚Р° СѓСЃС‚СЂРѕР№СЃС‚РІР°
+HBITMAP hB;	// С…СЌРЅРґР» Р±РёС‚РјР°РїР°
+int x,y;	// С‚РµРєСѓС‰Р°СЏ РїРѕР·РёС†РёСЏ С‚РѕС‡РєРё
+bool per = true;	// РЅР°РїСЂР°РІР»РµРЅРёРµ РїРµСЂРµРјРµС‰РµРЅРёСЏ (РµСЃР»Рё true - РїРѕ Y)
+RECT rect;	// РіСЂР°РЅРёС†С‹ РєР»РёРµРЅС‚СЃРєРѕР№ РѕР±Р»Р°СЃС‚Рё
 
 
 // Forward declarations of functions included in this code module:
@@ -23,7 +23,7 @@ ATOM				MyRegisterClass(HINSTANCE hInstance);
 BOOL				InitInstance(HINSTANCE, int);
 LRESULT CALLBACK	WndProc(HWND, UINT, WPARAM, LPARAM);
 INT_PTR CALLBACK	About(HWND, UINT, WPARAM, LPARAM);
-void CALLBACK		TimerProc(HWND, UINT, UINT, DWORD);	// процедура таймера
+void CALLBACK		TimerProc(HWND, UINT, UINT, DWORD);	// РїСЂРѕС†РµРґСѓСЂР° С‚Р°Р№РјРµСЂР°
 
 int APIENTRY _tWinMain(HINSTANCE hInstance,
                      HINSTANCE hPrevInstance,
@@ -48,7 +48,7 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
 		return FALSE;
 	}
 
-	hAccelTable = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDC_GRAPHICS1));	
+	hAccelTable = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDC_GRAPHICS1));
 
 	// Main message loop:
 	while (GetMessage(&msg, NULL, 0, 0))
@@ -148,19 +148,19 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	switch (message)
 	{
 	case WM_CREATE:
-		// Подготовка к рисованию
+		// РџРѕРґРіРѕС‚РѕРІРєР° Рє СЂРёСЃРѕРІР°РЅРёСЋ
 		hDC = GetDC(hWnd);
 		GetClientRect(hWnd,&rect);
 		hB = CreateCompatibleBitmap(hDC,rect.right,rect.bottom);
 		hCDC = CreateCompatibleDC(hDC);
 		SelectObject(hCDC,(HGDIOBJ)hB);
-		//SetBkColor(hCDC,(COLORREF)0);	// цвет фона - чёрный
+		//SetBkColor(hCDC,(COLORREF)0);	// С†РІРµС‚ С„РѕРЅР° - С‡С‘СЂРЅС‹Р№
 		x = rect.right/2;
 		y = rect.bottom/2;
-		MoveToEx(hCDC,x,y,NULL);	// начальная точка - центр клиенской области окна
+		MoveToEx(hCDC,x,y,NULL);	// РЅР°С‡Р°Р»СЊРЅР°СЏ С‚РѕС‡РєР° - С†РµРЅС‚СЂ РєР»РёРµРЅСЃРєРѕР№ РѕР±Р»Р°СЃС‚Рё РѕРєРЅР°
 		break;
 	case WM_ACTIVATE:
-		// Запуск таймера
+		// Р—Р°РїСѓСЃРє С‚Р°Р№РјРµСЂР°
 		SetTimer(hWnd,1,500,(TIMERPROC)TimerProc);
 		break;
 	case WM_COMMAND:
@@ -218,40 +218,40 @@ INT_PTR CALLBACK About(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 
 void CALLBACK TimerProc(HWND hwnd, UINT uMsg, UINT idEvent, DWORD dwTime)
 {
-	COLORREF color = 0;	// текущий цвет точки
-	int c;	// направление смещения
+	COLORREF color = 0;	// С‚РµРєСѓС‰РёР№ С†РІРµС‚ С‚РѕС‡РєРё
+	int c;	// РЅР°РїСЂР°РІР»РµРЅРёРµ СЃРјРµС‰РµРЅРёСЏ
 
-	/*// Рисуем точку следующего цвета рядом с предыдущей точкой смещённую в случайном направлении
+	/*// Р РёСЃСѓРµРј С‚РѕС‡РєСѓ СЃР»РµРґСѓСЋС‰РµРіРѕ С†РІРµС‚Р° СЂСЏРґРѕРј СЃ РїСЂРµРґС‹РґСѓС‰РµР№ С‚РѕС‡РєРѕР№ СЃРјРµС‰С‘РЅРЅСѓСЋ РІ СЃР»СѓС‡Р°Р№РЅРѕРј РЅР°РїСЂР°РІР»РµРЅРёРё
 	color = GetDCPenColor(hCDC);
-	// Изменение цвета
+	// РР·РјРµРЅРµРЅРёРµ С†РІРµС‚Р°
 	DeleteObject(
 		(HGDIOBJ)SelectObject(hCDC,
 		(HGDIOBJ)CreatePen(PS_INSIDEFRAME,0,
 		(COLORREF)((color+1)&0x00FFFFFF))));
-	// Вычисление направления
-	/*	Если последнее движение по X то двигаемся по Y и наоборот, если движения небыло движемся по Y.
-	Если c > 0 - увеличиваем координату на 1 иначе уменьшаем.
-	Если находимся у края окна и выбрано движение за край - движемся в противоположную сторону. */
+	// Р’С‹С‡РёСЃР»РµРЅРёРµ РЅР°РїСЂР°РІР»РµРЅРёСЏ
+	/*	Р•СЃР»Рё РїРѕСЃР»РµРґРЅРµРµ РґРІРёР¶РµРЅРёРµ РїРѕ X С‚Рѕ РґРІРёРіР°РµРјСЃСЏ РїРѕ Y Рё РЅР°РѕР±РѕСЂРѕС‚, РµСЃР»Рё РґРІРёР¶РµРЅРёСЏ РЅРµР±С‹Р»Рѕ РґРІРёР¶РµРјСЃСЏ РїРѕ Y.
+	Р•СЃР»Рё c > 0 - СѓРІРµР»РёС‡РёРІР°РµРј РєРѕРѕСЂРґРёРЅР°С‚Сѓ РЅР° 1 РёРЅР°С‡Рµ СѓРјРµРЅСЊС€Р°РµРј.
+	Р•СЃР»Рё РЅР°С…РѕРґРёРјСЃСЏ Сѓ РєСЂР°СЏ РѕРєРЅР° Рё РІС‹Р±СЂР°РЅРѕ РґРІРёР¶РµРЅРёРµ Р·Р° РєСЂР°Р№ - РґРІРёР¶РµРјСЃСЏ РІ РїСЂРѕС‚РёРІРѕРїРѕР»РѕР¶РЅСѓСЋ СЃС‚РѕСЂРѕРЅСѓ. */
 	c = rand();
 	if (per)
 	{
-		// Движение по Y
+		// Р”РІРёР¶РµРЅРёРµ РїРѕ Y
 		if (c>0) ++y;
 		else --y;
 		if (y==rect.bottom) { --y; --y; }
 		else if (y==0) { ++y; ++y; }
 	} else
 	{
-		// Движение по X
+		// Р”РІРёР¶РµРЅРёРµ РїРѕ X
 		if (c>0) ++x;
 		else --x;
 		if (x==rect.right) { --x; --x; }
 		else if (x==0) { ++x; ++x; }
 	}
 	per=!per;
-	// Рисуем
+	// Р РёСЃСѓРµРј
 	LineTo(hCDC,x,y);
-	// Копируем изображение из hCDC на hDC
+	// РљРѕРїРёСЂСѓРµРј РёР·РѕР±СЂР°Р¶РµРЅРёРµ РёР· hCDC РЅР° hDC
 	SelectObject(hDC,hB);
 	BitBlt(hDC,0,0,rect.right,rect.bottom,hCDC,0,0,PATCOPY);
 	SelectObject(hCDC,hB);

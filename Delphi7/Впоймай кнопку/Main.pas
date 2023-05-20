@@ -1,4 +1,4 @@
-unit Main;
+п»їunit Main;
 
 interface
 
@@ -39,15 +39,15 @@ procedure TMainForm.MyFirstButtonMouseMove(Sender: TObject;
 var
   index: integer;
 begin
-  index:=random(4); // Генерируем случайное число от 0 до 3
+  index:=random(4); // Р“РµРЅРµСЂРёСЂСѓРµРј СЃР»СѓС‡Р°Р№РЅРѕРµ С‡РёСЃР»Рѕ РѕС‚ 0 РґРѕ 3
 
-  case index of     // В зависимости от получившегося числа перемещаем кнопку
+  case index of     // Р’ Р·Р°РІРёСЃРёРјРѕСЃС‚Рё РѕС‚ РїРѕР»СѓС‡РёРІС€РµРіРѕСЃСЏ С‡РёСЃР»Р° РїРµСЂРµРјРµС‰Р°РµРј РєРЅРѕРїРєСѓ
     0: MyFirstButton.Left:=MyFirstButton.Left+MyFirstButton.Width;
     1: MyFirstButton.Left:=MyFirstButton.Left-MyFirstButton.Width;
     2: MyFirstButton.Top:=MyFirstButton.Top+MyFirstButton.Height;
     3: MyFirstButton.Top:=MyFirstButton.Top-MyFirstButton.Height;
   end;
-     // Если кнопка выходит за пределы окна - исправляем ситуацию
+     // Р•СЃР»Рё РєРЅРѕРїРєР° РІС‹С…РѕРґРёС‚ Р·Р° РїСЂРµРґРµР»С‹ РѕРєРЅР° - РёСЃРїСЂР°РІР»СЏРµРј СЃРёС‚СѓР°С†РёСЋ
   if MyFirstButton.Left<0 then MyFirstButton.Left:=0;
 
   if (MyFirstButton.Left+MyFirstButton.Width)>MainForm.Width then

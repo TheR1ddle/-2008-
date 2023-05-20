@@ -1,17 +1,12 @@
-Attribute VB_Name = "Модуль1"
+п»їAttribute VB_Name = "РњРѕРґСѓР»СЊ1"
 Function main()
 HWND As Byte
 HWND = 0
 TextWin As Variant
-TextWin = "Привт"
+TextWin = "РџСЂРёРІС‚"
 TextInWin As Variant
-TextInWin = "Здорова!"
+TextInWin = "Р—РґРѕСЂРѕРІР°!"
 xx As Byte
 xx = 0
 Declare Function MessageBoxA Lib "user32" (HWND, TextWin, TextInWin, xx) As Integer
 End Function
-
-
-
-
-

@@ -1,24 +1,24 @@
-// Ïðîãðàììà äëÿ ýêñïåðåìåíòîâ ñ ãðàôèêîé è ãðàôè÷åñêèì êîíòåêñòîì óñòðîéñòâà
+// ÐŸÑ€Ð¾Ð³Ñ€Ð°Ð¼Ð¼Ð° Ð´Ð»Ñ ÑÐºÑÐ¿ÐµÑ€ÐµÐ¼ÐµÐ½Ñ‚Ð¾Ð² Ñ Ð³Ñ€Ð°Ñ„Ð¸ÐºÐ¾Ð¹ Ð¸ Ð³Ñ€Ð°Ñ„Ð¸Ñ‡ÐµÑÐºÐ¸Ð¼ ÐºÐ¾Ð½Ñ‚ÐµÐºÑÑ‚Ð¾Ð¼ ÑƒÑÑ‚Ñ€Ð¾Ð¹ÑÑ‚Ð²Ð°
 //
 
 #include "stdafx.h"
 
-// Ãëîáàëüíûå ïåðåìåííûå
+// Ð“Ð»Ð¾Ð±Ð°Ð»ÑŒÐ½Ñ‹Ðµ Ð¿ÐµÑ€ÐµÐ¼ÐµÐ½Ð½Ñ‹Ðµ
 TCHAR szWindowClass[] = TEXT("DC0");
 HWND MyWindow;
 HDC hDC;
 int CX,CY;
 COLORREF c;
 
-LRESULT CALLBACK	WndProc(HWND, UINT, WPARAM, LPARAM);	// ïðîöåäóðà îêíà
-void CALLBACK TimerProc(HWND, UINT, UINT_PTR, DWORD);	// ïðîöåäóðà òàéìåðà
+LRESULT CALLBACK	WndProc(HWND, UINT, WPARAM, LPARAM);	// Ð¿Ñ€Ð¾Ñ†ÐµÐ´ÑƒÑ€Ð° Ð¾ÐºÐ½Ð°
+void CALLBACK TimerProc(HWND, UINT, UINT_PTR, DWORD);	// Ð¿Ñ€Ð¾Ñ†ÐµÐ´ÑƒÑ€Ð° Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð°
 
 int APIENTRY _tWinMain(HINSTANCE hInstance,
                      HINSTANCE hPrevInstance,
                      LPTSTR    lpCmdLine,
                      int       nCmdShow)
 {
- 	// Ëîêàëüíûå ïåðåìåííûå
+ 	// Ð›Ð¾ÐºÐ°Ð»ÑŒÐ½Ñ‹Ðµ Ð¿ÐµÑ€ÐµÐ¼ÐµÐ½Ð½Ñ‹Ðµ
 	MSG msg;
 	WNDCLASSEX wcex;
 
@@ -45,7 +45,7 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
 		WS_MAXIMIZE | WS_SYSMENU | WS_MAXIMIZEBOX | WS_MINIMIZEBOX,0,0,
 		CX,CY,NULL,NULL,wcex.hInstance,NULL);
 
-	// Öèêë îáðàáîòêè ñîîáùåíèé
+	// Ð¦Ð¸ÐºÐ» Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÐ¸ ÑÐ¾Ð¾Ð±Ñ‰ÐµÐ½Ð¸Ð¹
 	while (GetMessage(&msg, NULL, 0, 0))
 	{
 		TranslateMessage(&msg);
@@ -62,10 +62,10 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	case WM_ACTIVATE:
 		if (LOWORD(wParam) == WA_ACTIVE)
 		{
-			// ïîëó÷èì êîíòåêñò óñòðîéñòâà îêíà
+			// Ð¿Ð¾Ð»ÑƒÑ‡Ð¸Ð¼ ÐºÐ¾Ð½Ñ‚ÐµÐºÑÑ‚ ÑƒÑÑ‚Ñ€Ð¾Ð¹ÑÑ‚Ð²Ð° Ð¾ÐºÐ½Ð°
 			hDC = GetWindowDC(MyWindow);
-			// Êîïèðîâàíèå èçîáðàæåíèÿ êîíòåêñòà â ïàìÿòè hCDC íà êîíòåêñò óñòðîéñòâà hDC
-			// Óñòàíîâêà ïåðâîíà÷àëüíîé ïîçèöèè äëÿ ðèñîâàíèÿ
+			// ÐšÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ðµ Ð¸Ð·Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ñ ÐºÐ¾Ð½Ñ‚ÐµÐºÑÑ‚Ð° Ð² Ð¿Ð°Ð¼ÑÑ‚Ð¸ hCDC Ð½Ð° ÐºÐ¾Ð½Ñ‚ÐµÐºÑÑ‚ ÑƒÑÑ‚Ñ€Ð¾Ð¹ÑÑ‚Ð²Ð° hDC
+			// Ð£ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° Ð¿ÐµÑ€Ð²Ð¾Ð½Ð°Ñ‡Ð°Ð»ÑŒÐ½Ð¾Ð¹ Ð¿Ð¾Ð·Ð¸Ñ†Ð¸Ð¸ Ð´Ð»Ñ Ñ€Ð¸ÑÐ¾Ð²Ð°Ð½Ð¸Ñ
 			MoveToEx(hDC,CX/2,CY/2,NULL);
 			SetTimer(hWnd,1,20,(TIMERPROC)TimerProc);
 		}
@@ -83,7 +83,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 void CALLBACK TimerProc(HWND hWnd, UINT msg, UINT_PTR idevent, DWORD dwtime)
 {
 	int xr,yr;
-	// Ðèñóåì â ñîâìåñòèìîì êîíòåêñòå â ïàìÿòè è êîïèðóåì êîíòåêñò â ïàìÿòè íà êîíòåêñò îêíà.
+	// Ð Ð¸ÑÑƒÐµÐ¼ Ð² ÑÐ¾Ð²Ð¼ÐµÑÑ‚Ð¸Ð¼Ð¾Ð¼ ÐºÐ¾Ð½Ñ‚ÐµÐºÑÑ‚Ðµ Ð² Ð¿Ð°Ð¼ÑÑ‚Ð¸ Ð¸ ÐºÐ¾Ð¿Ð¸Ñ€ÑƒÐµÐ¼ ÐºÐ¾Ð½Ñ‚ÐµÐºÑÑ‚ Ð² Ð¿Ð°Ð¼ÑÑ‚Ð¸ Ð½Ð° ÐºÐ¾Ð½Ñ‚ÐµÐºÑÑ‚ Ð¾ÐºÐ½Ð°.
 	do {
 		xr = rand();
 	} while ((xr>CX)||(xr<0));
@@ -95,6 +95,6 @@ void CALLBACK TimerProc(HWND hWnd, UINT msg, UINT_PTR idevent, DWORD dwtime)
 		(HGDIOBJ)SelectObject(hDC,
 		(HGDIOBJ)CreatePen(PS_INSIDEFRAME,0,
 		(COLORREF)(rand()&0x00FFFFFF))));
-	LineTo(hDC,xr,yr);	// ðèñóåì ëèíèþ èç òåêóùåé ïîçèöèè â ñëó÷àéíóþ
+	LineTo(hDC,xr,yr);	// Ñ€Ð¸ÑÑƒÐµÐ¼ Ð»Ð¸Ð½Ð¸ÑŽ Ð¸Ð· Ñ‚ÐµÐºÑƒÑ‰ÐµÐ¹ Ð¿Ð¾Ð·Ð¸Ñ†Ð¸Ð¸ Ð² ÑÐ»ÑƒÑ‡Ð°Ð¹Ð½ÑƒÑŽ
 	return;
 }

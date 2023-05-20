@@ -1,4 +1,4 @@
-unit Unit1;
+п»їunit Unit1;
 
 interface
 
@@ -24,23 +24,23 @@ implementation
 
 procedure TForm1.FormCreate(Sender: TObject);
 var
-  ellips:HRGN; // область элиипса
-  rect:HRGN; // область прямоугольника
-  formrgn:HRGN; // текущая область отсечения
+  ellips:HRGN; // РѕР±Р»Р°СЃС‚СЊ СЌР»РёРёРїСЃР°
+  rect:HRGN; // РѕР±Р»Р°СЃС‚СЊ РїСЂСЏРјРѕСѓРіРѕР»СЊРЅРёРєР°
+  formrgn:HRGN; // С‚РµРєСѓС‰Р°СЏ РѕР±Р»Р°СЃС‚СЊ РѕС‚СЃРµС‡РµРЅРёСЏ
   r:integer;
   dc:HDC;
 begin
   dc:=GetDC(Form1.GetTopParentHandle);
   GetClipRgn(dc,formrgn);
-  // Создание круглой области отсечения
+  // РЎРѕР·РґР°РЅРёРµ РєСЂСѓРіР»РѕР№ РѕР±Р»Р°СЃС‚Рё РѕС‚СЃРµС‡РµРЅРёСЏ
   if Form1.ClientWidth > Form1.ClientHeight then r:=Form1.ClientHeight
   else r:=Form1.ClientWidth;
   ellips:=CreateEllipticRgn(0,0,r,r);
-  // Создание области отсечения с размерами окна
+  // РЎРѕР·РґР°РЅРёРµ РѕР±Р»Р°СЃС‚Рё РѕС‚СЃРµС‡РµРЅРёСЏ СЃ СЂР°Р·РјРµСЂР°РјРё РѕРєРЅР°
   rect:=CreateRectRgn(0,0,Form1.Width,Form1.Height);
-  // Создание результирующей области отсечения
+  // РЎРѕР·РґР°РЅРёРµ СЂРµР·СѓР»СЊС‚РёСЂСѓСЋС‰РµР№ РѕР±Р»Р°СЃС‚Рё РѕС‚СЃРµС‡РµРЅРёСЏ
   CombineRgn(formrgn,rect,ellips,RGN_XOR);
-  // Делаем получившуюся область текущей
+  // Р”РµР»Р°РµРј РїРѕР»СѓС‡РёРІС€СѓСЋСЃСЏ РѕР±Р»Р°СЃС‚СЊ С‚РµРєСѓС‰РµР№
   SelectClipRgn(dc,formrgn);
 end;
 

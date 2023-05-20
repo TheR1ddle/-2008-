@@ -4,8 +4,8 @@
 #include "stdafx.h"
 #include "windows.h"
 
-_TCHAR	text1[] = _TEXT("Объекты созданы.\x0D\x0A\0");
-_TCHAR	text2[] = _TEXT("Объекты уничтожены.\x0D\x0A\0");
+_TCHAR	text1[] = _TEXT("РћР±СЉРµРєС‚С‹ СЃРѕР·РґР°РЅС‹.\x0D\x0A\0");
+_TCHAR	text2[] = _TEXT("РћР±СЉРµРєС‚С‹ СѓРЅРёС‡С‚РѕР¶РµРЅС‹.\x0D\x0A\0");
 
 class proba {
 	int		q[100];
@@ -26,7 +26,7 @@ int _tmain(int argc, _TCHAR* argv[])
 	proba*	_proba;
 	DWORD	NOCW;
 	HANDLE	hCO;
-	
+
 	hCO = GetStdHandle(STD_OUTPUT_HANDLE);
 
 	_int	= new int;
@@ -41,4 +41,3 @@ int _tmain(int argc, _TCHAR* argv[])
 
 	return 0;
 }
-

@@ -1,11 +1,11 @@
 /*
-	Êîíñîëüíàÿ ïðîãðàììà èäåíòèôèêàöèè ïðîöåññîðà îñíîâàííàÿ íà ÷èñòîì API è âûçîâàõ CPUid.
-Íà÷àòà: 06.02.2008ã. Çàâåðøåíà: 00.02.2008ã.							Àâòîð: Êàçàêîâ Í.Þ.
+	ÐšÐ¾Ð½ÑÐ¾Ð»ÑŒÐ½Ð°Ñ Ð¿Ñ€Ð¾Ð³Ñ€Ð°Ð¼Ð¼Ð° Ð¸Ð´ÐµÐ½Ñ‚Ð¸Ñ„Ð¸ÐºÐ°Ñ†Ð¸Ð¸ Ð¿Ñ€Ð¾Ñ†ÐµÑÑÐ¾Ñ€Ð° Ð¾ÑÐ½Ð¾Ð²Ð°Ð½Ð½Ð°Ñ Ð½Ð° Ñ‡Ð¸ÑÑ‚Ð¾Ð¼ API Ð¸ Ð²Ñ‹Ð·Ð¾Ð²Ð°Ñ… CPUid.
+ÐÐ°Ñ‡Ð°Ñ‚Ð°: 06.02.2008Ð³. Ð—Ð°Ð²ÐµÑ€ÑˆÐµÐ½Ð°: 00.02.2008Ð³.							ÐÐ²Ñ‚Ð¾Ñ€: ÐšÐ°Ð·Ð°ÐºÐ¾Ð² Ð.Ð®.
 */
 
 #include "CPUid.h"
 
-// Îïðåäåëÿåò ïîääåðæêó ïðîöåññîðîì êîìàíäû CPUid
+// ÐžÐ¿Ñ€ÐµÐ´ÐµÐ»ÑÐµÑ‚ Ð¿Ð¾Ð´Ð´ÐµÑ€Ð¶ÐºÑƒ Ð¿Ñ€Ð¾Ñ†ÐµÑÑÐ¾Ñ€Ð¾Ð¼ ÐºÐ¾Ð¼Ð°Ð½Ð´Ñ‹ CPUid
 bool YesNoCPUid()
 {
 	bool YesNo = false;
@@ -19,7 +19,7 @@ bool YesNoCPUid()
 		jnc		_No
 		mov		[YesNo],0
 	_No:
-		
+
 		pop		eax
 	}
 	return YesNo;
@@ -38,129 +38,129 @@ void TestCPU()
 
 void WndMain()
 {
-	// Ñîäà¸ì îêíî êîíñîëè
+	// Ð¡Ð¾Ð´Ð°Ñ‘Ð¼ Ð¾ÐºÐ½Ð¾ ÐºÐ¾Ð½ÑÐ¾Ð»Ð¸
 	AllocConsole();
 
-	// Ïîëó÷àåì èäåíòèôèêàòîð âûâîäà
+	// ÐŸÐ¾Ð»ÑƒÑ‡Ð°ÐµÐ¼ Ð¸Ð´ÐµÐ½Ñ‚Ð¸Ñ„Ð¸ÐºÐ°Ñ‚Ð¾Ñ€ Ð²Ñ‹Ð²Ð¾Ð´Ð°
 	StdOut = GetStdHandle(STD_OUTPUT_HANDLE);
-	
-	// Ïîëó÷àåì èäåíòèôèêàòîð ââîäà
+
+	// ÐŸÐ¾Ð»ÑƒÑ‡Ð°ÐµÐ¼ Ð¸Ð´ÐµÐ½Ñ‚Ð¸Ñ„Ð¸ÐºÐ°Ñ‚Ð¾Ñ€ Ð²Ð²Ð¾Ð´Ð°
 	StdIn = GetStdHandle(STD_INPUT_HANDLE);
 
-	// Óñòàíàâëèâàåì àòðèáóòû öâåòà ôîíà è òåêñòà (çåë¸íûé òåñêò íà ÷¸ðíîì ôîíå)
+	// Ð£ÑÑ‚Ð°Ð½Ð°Ð²Ð»Ð¸Ð²Ð°ÐµÐ¼ Ð°Ñ‚Ñ€Ð¸Ð±ÑƒÑ‚Ñ‹ Ñ†Ð²ÐµÑ‚Ð° Ñ„Ð¾Ð½Ð° Ð¸ Ñ‚ÐµÐºÑÑ‚Ð° (Ð·ÐµÐ»Ñ‘Ð½Ñ‹Ð¹ Ñ‚ÐµÑÐºÑ‚ Ð½Ð° Ñ‡Ñ‘Ñ€Ð½Ð¾Ð¼ Ñ„Ð¾Ð½Ðµ)
 	SetConsoleTextAttribute(StdOut,
 		FOREGROUND_GREEN+FOREGROUND_BLUE+FOREGROUND_RED/*+FOREGROUND_INTENSITY*/);
 
-	// Èçìåíÿåì ñòðîêó çàãîëîâêà òåðìèíàëà
+	// Ð˜Ð·Ð¼ÐµÐ½ÑÐµÐ¼ ÑÑ‚Ñ€Ð¾ÐºÑƒ Ð·Ð°Ð³Ð¾Ð»Ð¾Ð²ÐºÐ° Ñ‚ÐµÑ€Ð¼Ð¸Ð½Ð°Ð»Ð°
 	SetConsoleTitle((LPCWSTR)L"	C P U i d ");
 
-	// Óñòàíîâèì êóðñîð â íà÷àëüíóþ ïîçèöèþ
+	// Ð£ÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ð¼ ÐºÑƒÑ€ÑÐ¾Ñ€ Ð² Ð½Ð°Ñ‡Ð°Ð»ÑŒÐ½ÑƒÑŽ Ð¿Ð¾Ð·Ð¸Ñ†Ð¸ÑŽ
 	SetConsoleCursorPosition(StdOut,coord);
 
-	// Âûâåäèì ïðèâåòñòâèå
+	// Ð’Ñ‹Ð²ÐµÐ´Ð¸Ð¼ Ð¿Ñ€Ð¸Ð²ÐµÑ‚ÑÑ‚Ð²Ð¸Ðµ
 	_WriteConsole(Greeting,nNumberCharGreeting);
 
-	// Îïðåäåëèì ñèñòåìíîå âðåìÿ è äàòó
+	// ÐžÐ¿Ñ€ÐµÐ´ÐµÐ»Ð¸Ð¼ ÑÐ¸ÑÑ‚ÐµÐ¼Ð½Ð¾Ðµ Ð²Ñ€ÐµÐ¼Ñ Ð¸ Ð´Ð°Ñ‚Ñƒ
 	GetSystemTime(lpSystemTime);
 
-	////////////////// Âûâåäèì ñèñòåìíóþ äàòó è âðåìÿ íà êîíñîëü //////////////////////////////////
+	////////////////// Ð’Ñ‹Ð²ÐµÐ´Ð¸Ð¼ ÑÐ¸ÑÑ‚ÐµÐ¼Ð½ÑƒÑŽ Ð´Ð°Ñ‚Ñƒ Ð¸ Ð²Ñ€ÐµÐ¼Ñ Ð½Ð° ÐºÐ¾Ð½ÑÐ¾Ð»ÑŒ //////////////////////////////////
 
-	// Óñòàíîâèì öâåòà ôîíà è òåêñòà äëÿ äàòû è èâðåìåíè
+	// Ð£ÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ð¼ Ñ†Ð²ÐµÑ‚Ð° Ñ„Ð¾Ð½Ð° Ð¸ Ñ‚ÐµÐºÑÑ‚Ð° Ð´Ð»Ñ Ð´Ð°Ñ‚Ñ‹ Ð¸ Ð¸Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸
 	SetConsoleTextAttribute(StdOut,FOREGROUND_BLUE+FOREGROUND_INTENSITY);
 
-	// 5 ïðîáåëîâ
+	// 5 Ð¿Ñ€Ð¾Ð±ÐµÐ»Ð¾Ð²
 	nSimbol(5,&Space);
 
-	// Ñëîâî "Ñòàðò:"
-	_WriteConsole(StartString,7); 
+	// Ð¡Ð»Ð¾Ð²Ð¾ "Ð¡Ñ‚Ð°Ñ€Ñ‚:"
+	_WriteConsole(StartString,7);
 
-	// Âðåìÿ
+	// Ð’Ñ€ÐµÐ¼Ñ
 
-	// ×àñû
+	// Ð§Ð°ÑÑ‹
 	Number(lpSystemTime->wHour,2);
-	// Ðàçäåëèòåëü ÷àñîâ è ìèíóò
-	_WriteConsole(&colon,1);	
+	// Ð Ð°Ð·Ð´ÐµÐ»Ð¸Ñ‚ÐµÐ»ÑŒ Ñ‡Ð°ÑÐ¾Ð² Ð¸ Ð¼Ð¸Ð½ÑƒÑ‚
+	_WriteConsole(&colon,1);
 
-	// Ìèíóòû
+	// ÐœÐ¸Ð½ÑƒÑ‚Ñ‹
 	Number(lpSystemTime->wMinute,2);
 
-	// Îòñòóï ìåæäó äàòîé è âðåìåíåì
+	// ÐžÑ‚ÑÑ‚ÑƒÐ¿ Ð¼ÐµÐ¶Ð´Ñƒ Ð´Ð°Ñ‚Ð¾Ð¹ Ð¸ Ð²Ñ€ÐµÐ¼ÐµÐ½ÐµÐ¼
 	nSimbol(2,&Space);
 
-	// Äàòà
+	// Ð”Ð°Ñ‚Ð°
 
-	// Äåíü íåäåëè
+	// Ð”ÐµÐ½ÑŒ Ð½ÐµÐ´ÐµÐ»Ð¸
 	_WriteConsole(&Weekday[lpSystemTime->wDayOfWeek][0],11);
 
-	// Îòñòóï
+	// ÐžÑ‚ÑÑ‚ÑƒÐ¿
 	nSimbol(1,&Space);
 
-	// ×èñëî
+	// Ð§Ð¸ÑÐ»Ð¾
 	Number(lpSystemTime->wDay,2);
 
-	// Ðàçäåëèòåëü
+	// Ð Ð°Ð·Ð´ÐµÐ»Ð¸Ñ‚ÐµÐ»ÑŒ
 	nSimbol(1,&Space);
 
-	// Ìåñÿö
+	// ÐœÐµÑÑÑ†
 	_WriteConsole(&Month[(lpSystemTime->wMonth - 1)][0],8);
 
-	// Îòñòóï
+	// ÐžÑ‚ÑÑ‚ÑƒÐ¿
 	nSimbol(1,&Space);
 
-	// Ãîä
+	// Ð“Ð¾Ð´
 	Number(lpSystemTime->wYear,4);
-	wchar_t g[] = L"ã.";
+	wchar_t g[] = L"Ð³.";
 	_WriteConsole(&g,2);
 
-	// Îòñòóï â 2-å ñòðîêè
+	// ÐžÑ‚ÑÑ‚ÑƒÐ¿ Ð² 2-Ðµ ÑÑ‚Ñ€Ð¾ÐºÐ¸
 	nSimbol(2,&NewString);
 
-	// Íóëåâîé ñèìâîë
+	// ÐÑƒÐ»ÐµÐ²Ð¾Ð¹ ÑÐ¸Ð¼Ð²Ð¾Ð»
 	wchar_t Nil = '\x0';
 	nSimbol(1,&Nil);
 
-	// Óñòàíàâëèâàåì àòðèáóòû öâåòà ôîíà è òåêñòà (çåë¸íûé òåñêò íà ÷¸ðíîì ôîíå)
+	// Ð£ÑÑ‚Ð°Ð½Ð°Ð²Ð»Ð¸Ð²Ð°ÐµÐ¼ Ð°Ñ‚Ñ€Ð¸Ð±ÑƒÑ‚Ñ‹ Ñ†Ð²ÐµÑ‚Ð° Ñ„Ð¾Ð½Ð° Ð¸ Ñ‚ÐµÐºÑÑ‚Ð° (Ð·ÐµÐ»Ñ‘Ð½Ñ‹Ð¹ Ñ‚ÐµÑÐºÑ‚ Ð½Ð° Ñ‡Ñ‘Ñ€Ð½Ð¾Ð¼ Ñ„Ð¾Ð½Ðµ)
 	SetConsoleTextAttribute(StdOut,FOREGROUND_GREEN+FOREGROUND_INTENSITY);
 	///////////////////////////////////////////////////////////////////////////////////////////////
 
-	// ... Ïîëó÷åíèå è âûâîä èíôðìàöèè î ïðîöåññîðå ...
+	// ... ÐŸÐ¾Ð»ÑƒÑ‡ÐµÐ½Ð¸Ðµ Ð¸ Ð²Ñ‹Ð²Ð¾Ð´ Ð¸Ð½Ñ„Ñ€Ð¼Ð°Ñ†Ð¸Ð¸ Ð¾ Ð¿Ñ€Ð¾Ñ†ÐµÑÑÐ¾Ñ€Ðµ ...
 	TestCPU();
 
 	EndLine();
 
-/*	bool end;	// Ïðèçíàê çàâåðøåíèÿ öèêëà
+/*	bool end;	// ÐŸÑ€Ð¸Ð·Ð½Ð°Ðº Ð·Ð°Ð²ÐµÑ€ÑˆÐµÐ½Ð¸Ñ Ñ†Ð¸ÐºÐ»Ð°
 	do
 	{
 		switch(EndLine())
 		{
-			// Íàæàòà ëþáàÿ êíîïêà ñ ðóññêîé/àíãëèéñêîé ðàñêëàäêîé ñ èçîáðàæåíèåì "Å"
-			case (wchar_t)L'E': // àíãë.
-			case (wchar_t)L'e': // àíãë.
-			case (wchar_t)L't': // àíãë.
-			case (wchar_t)L'T': // àíãë.
-			case (wchar_t)L'Å': // ðóñ.
-			case (wchar_t)L'å': // ðóñ.
-			case (wchar_t)L'¸': // ðóñ.
-			case (wchar_t)L'¨': // ðóñ.
-			case (wchar_t)L'Ó': // ðóñ.
-			case (wchar_t)L'ó': // ðóñ.
+			// ÐÐ°Ð¶Ð°Ñ‚Ð° Ð»ÑŽÐ±Ð°Ñ ÐºÐ½Ð¾Ð¿ÐºÐ° Ñ Ñ€ÑƒÑÑÐºÐ¾Ð¹/Ð°Ð½Ð³Ð»Ð¸Ð¹ÑÐºÐ¾Ð¹ Ñ€Ð°ÑÐºÐ»Ð°Ð´ÐºÐ¾Ð¹ Ñ Ð¸Ð·Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸ÐµÐ¼ "Ð•"
+			case (wchar_t)L'E': // Ð°Ð½Ð³Ð».
+			case (wchar_t)L'e': // Ð°Ð½Ð³Ð».
+			case (wchar_t)L't': // Ð°Ð½Ð³Ð».
+			case (wchar_t)L'T': // Ð°Ð½Ð³Ð».
+			case (wchar_t)L'Ð•': // Ñ€ÑƒÑ.
+			case (wchar_t)L'Ðµ': // Ñ€ÑƒÑ.
+			case (wchar_t)L'Ñ‘': // Ñ€ÑƒÑ.
+			case (wchar_t)L'Ð': // Ñ€ÑƒÑ.
+			case (wchar_t)L'Ð£': // Ñ€ÑƒÑ.
+			case (wchar_t)L'Ñƒ': // Ñ€ÑƒÑ.
 				end = true;
 				break;
-			// Íàæàòà ëþáàÿ êíîïêà ñ èçîáðàæåíèåì "S"
-			case (wchar_t)L'S': // àíãë.
-			case (wchar_t)L's': // àíãë.
-			case (wchar_t)L'Û': // ðóñ.
-			case (wchar_t)L'û': // ðóñ.
+			// ÐÐ°Ð¶Ð°Ñ‚Ð° Ð»ÑŽÐ±Ð°Ñ ÐºÐ½Ð¾Ð¿ÐºÐ° Ñ Ð¸Ð·Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸ÐµÐ¼ "S"
+			case (wchar_t)L'S': // Ð°Ð½Ð³Ð».
+			case (wchar_t)L's': // Ð°Ð½Ð³Ð».
+			case (wchar_t)L'Ð«': // Ñ€ÑƒÑ.
+			case (wchar_t)L'Ñ‹': // Ñ€ÑƒÑ.
 				end =true;
-				SaveResult();	// Ñîõðàíèì ðåçóëüòàò â ôàéë
+				SaveResult();	// Ð¡Ð¾Ñ…Ñ€Ð°Ð½Ð¸Ð¼ Ñ€ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚ Ð² Ñ„Ð°Ð¹Ð»
 				break;
 			default:
 					end = false;
 					NotCorrectEnter();
 		}
-	} while(!end);	// Ïîêà ïîëüçîâàòåëü íå ââåä¸ò âåðíîãî çíà÷åíèÿ*/
+	} while(!end);	// ÐŸÐ¾ÐºÐ° Ð¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»ÑŒ Ð½Ðµ Ð²Ð²ÐµÐ´Ñ‘Ñ‚ Ð²ÐµÑ€Ð½Ð¾Ð³Ð¾ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ñ*/
 
-	return;	// Âûõîä èç ïðèëîæåíèÿ
+	return;	// Ð’Ñ‹Ñ…Ð¾Ð´ Ð¸Ð· Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ñ
 }
 
 void Number(WORD word, unsigned char NumGlow)
@@ -169,12 +169,12 @@ void Number(WORD word, unsigned char NumGlow)
 	float Glow = 0.1F;
 	wchar_t Sim;
 
-	#define O 0x0030	// 0x0030 - ýòî '0' â UNICODE'å
-	
+	#define O 0x0030	// 0x0030 - ÑÑ‚Ð¾ '0' Ð² UNICODE'Ðµ
+
 	for(; NumGlow != 0; --NumGlow) Glow = Glow * 10;
 	for(; Glow >= 1; Glow = Glow / 10)
 		for(unsigned char Fig = 0; Fig < 10; ++Fig)
-		{	
+		{
 			if((W - ((WORD)((Fig * Glow) + Glow))) < 0)
 				{
 					Sim = Fig + O;
@@ -194,7 +194,7 @@ void nSimbol(unsigned char Quantity, const void *lpSimbol)
 
 BOOL _WriteConsole(const void *lpBuffer,DWORD nNumberOfCharsToWrite)
 {
-	unsigned long int NumOfChWrit = 0;	// êîëè÷åñòâî ðåàëüíî âûâåäåííûõ ñèìâîëîâ
+	unsigned long int NumOfChWrit = 0;	// ÐºÐ¾Ð»Ð¸Ñ‡ÐµÑÑ‚Ð²Ð¾ Ñ€ÐµÐ°Ð»ÑŒÐ½Ð¾ Ð²Ñ‹Ð²ÐµÐ´ÐµÐ½Ð½Ñ‹Ñ… ÑÐ¸Ð¼Ð²Ð¾Ð»Ð¾Ð²
 	unsigned long int *lpNumOfChWrit = &NumOfChWrit;
 
 	BOOL WC = WriteConsole(StdOut,lpBuffer,nNumberOfCharsToWrite,lpNumOfChWrit,0);
@@ -204,13 +204,13 @@ BOOL _WriteConsole(const void *lpBuffer,DWORD nNumberOfCharsToWrite)
 
 /*void NotCorrectEnter()
 {
-	// Óñòàíàâëèâàåì àòðèáóòû öâåòà ôîíà è òåêñòà (êðàñíûé òåñêò íà ÷¸ðíîì ôîíå)
+	// Ð£ÑÑ‚Ð°Ð½Ð°Ð²Ð»Ð¸Ð²Ð°ÐµÐ¼ Ð°Ñ‚Ñ€Ð¸Ð±ÑƒÑ‚Ñ‹ Ñ†Ð²ÐµÑ‚Ð° Ñ„Ð¾Ð½Ð° Ð¸ Ñ‚ÐµÐºÑÑ‚Ð° (ÐºÑ€Ð°ÑÐ½Ñ‹Ð¹ Ñ‚ÐµÑÐºÑ‚ Ð½Ð° Ñ‡Ñ‘Ñ€Ð½Ð¾Ð¼ Ñ„Ð¾Ð½Ðµ)
 	SetConsoleTextAttribute(StdOut,FOREGROUND_RED+FOREGROUND_INTENSITY);
 
-	// Âûâåäèì ñîîáùåíèå î íåêîððåêòíîì ââîäå
+	// Ð’Ñ‹Ð²ÐµÐ´Ð¸Ð¼ ÑÐ¾Ð¾Ð±Ñ‰ÐµÐ½Ð¸Ðµ Ð¾ Ð½ÐµÐºÐ¾Ñ€Ñ€ÐµÐºÑ‚Ð½Ð¾Ð¼ Ð²Ð²Ð¾Ð´Ðµ
 	_WriteConsole(NotCorrect,nNumberCharNotCorrect);
 
-	// Âîçâðàòèì ïðåæíèå àòðèáóòû (çåë¸íûé òåñêò íà ÷¸ðíîì ôîíå)
+	// Ð’Ð¾Ð·Ð²Ñ€Ð°Ñ‚Ð¸Ð¼ Ð¿Ñ€ÐµÐ¶Ð½Ð¸Ðµ Ð°Ñ‚Ñ€Ð¸Ð±ÑƒÑ‚Ñ‹ (Ð·ÐµÐ»Ñ‘Ð½Ñ‹Ð¹ Ñ‚ÐµÑÐºÑ‚ Ð½Ð° Ñ‡Ñ‘Ñ€Ð½Ð¾Ð¼ Ñ„Ð¾Ð½Ðµ)
 	SetConsoleTextAttribute(StdOut,FOREGROUND_GREEN+FOREGROUND_INTENSITY);
 
 	return;
@@ -218,16 +218,16 @@ BOOL _WriteConsole(const void *lpBuffer,DWORD nNumberOfCharsToWrite)
 
 wchar_t EndLine()
 {
-	wchar_t CharBuffer;	// áóôôåð äëÿ ïðî÷èòàííîãî ñ êîíñîëè ñèìâîëà
+	wchar_t CharBuffer;	// Ð±ÑƒÑ„Ñ„ÐµÑ€ Ð´Ð»Ñ Ð¿Ñ€Ð¾Ñ‡Ð¸Ñ‚Ð°Ð½Ð½Ð¾Ð³Ð¾ Ñ ÐºÐ¾Ð½ÑÐ¾Ð»Ð¸ ÑÐ¸Ð¼Ð²Ð¾Ð»Ð°
 	wchar_t *lpCharBuffer = &CharBuffer;
 
-	// Âûâåäèì ïðîùàíèå (âûáîð äåéñòâèÿ ïåðåä âûõîäîì)
+	// Ð’Ñ‹Ð²ÐµÐ´Ð¸Ð¼ Ð¿Ñ€Ð¾Ñ‰Ð°Ð½Ð¸Ðµ (Ð²Ñ‹Ð±Ð¾Ñ€ Ð´ÐµÐ¹ÑÑ‚Ð²Ð¸Ñ Ð¿ÐµÑ€ÐµÐ´ Ð²Ñ‹Ñ…Ð¾Ð´Ð¾Ð¼)
 	_WriteConsole(Farewell,nNumberCharFarewell);
 
-	// Ñáðîñèì çíà÷åíèå âñåõ ôëàãîâ, îïðåäåëÿþùèõ ðåæèì ââîäà òåðìèíàëà
+	// Ð¡Ð±Ñ€Ð¾ÑÐ¸Ð¼ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ Ð²ÑÐµÑ… Ñ„Ð»Ð°Ð³Ð¾Ð², Ð¾Ð¿Ñ€ÐµÐ´ÐµÐ»ÑÑŽÑ‰Ð¸Ñ… Ñ€ÐµÐ¶Ð¸Ð¼ Ð²Ð²Ð¾Ð´Ð° Ñ‚ÐµÑ€Ð¼Ð¸Ð½Ð°Ð»Ð°
 	SetConsoleMode(StdIn,(unsigned long int)0);
 
-	// Ïðî÷èòàåì îäèí ñèìâîë ñ êëàâèàòóðû (ïîêà ñèìâîëà íåò - ïàóçà)
+	// ÐŸÑ€Ð¾Ñ‡Ð¸Ñ‚Ð°ÐµÐ¼ Ð¾Ð´Ð¸Ð½ ÑÐ¸Ð¼Ð²Ð¾Ð» Ñ ÐºÐ»Ð°Ð²Ð¸Ð°Ñ‚ÑƒÑ€Ñ‹ (Ð¿Ð¾ÐºÐ° ÑÐ¸Ð¼Ð²Ð¾Ð»Ð° Ð½ÐµÑ‚ - Ð¿Ð°ÑƒÐ·Ð°)
 	ReadConsole(StdIn,(LPVOID)lpCharBuffer,1,lpNumberOfCharRead,0);
 
 	return CharBuffer;

@@ -7,25 +7,25 @@
 #define MAX_LOADSTRING 100
 
 /*
-		План действий:
-1.	Получение хэндла контекста устройства { hDC = GetWindowDC(hWnd)}
-2.	Получение хэндла bitmap`а, который будет отображаться в окне { hB = CreateCompatibleBitmap(...)}
-3.	Получение совместимого с hDC контекста устройства в памяти { hCDC = GeyCompatibleDC(...)}
-4.	Выбор изображения (hB) как текущего для контекста в памяти SelectObject(hCDC,hB)}
-5.	Копирование изображения контекста в памяти (hCDC) на контекст устройства (hDC) { BitBlt(...)}
-6.	Удаление совместимого контекста (hCDC) { DeleteDC(...)}
-7.	Удаление bitmap`а из памяти
-8.	Освобождение контекста устройства (hDC).
+		РџР»Р°РЅ РґРµР№СЃС‚РІРёР№:
+1.	РџРѕР»СѓС‡РµРЅРёРµ С…СЌРЅРґР»Р° РєРѕРЅС‚РµРєСЃС‚Р° СѓСЃС‚СЂРѕР№СЃС‚РІР° { hDC = GetWindowDC(hWnd)}
+2.	РџРѕР»СѓС‡РµРЅРёРµ С…СЌРЅРґР»Р° bitmap`Р°, РєРѕС‚РѕСЂС‹Р№ Р±СѓРґРµС‚ РѕС‚РѕР±СЂР°Р¶Р°С‚СЊСЃСЏ РІ РѕРєРЅРµ { hB = CreateCompatibleBitmap(...)}
+3.	РџРѕР»СѓС‡РµРЅРёРµ СЃРѕРІРјРµСЃС‚РёРјРѕРіРѕ СЃ hDC РєРѕРЅС‚РµРєСЃС‚Р° СѓСЃС‚СЂРѕР№СЃС‚РІР° РІ РїР°РјСЏС‚Рё { hCDC = GeyCompatibleDC(...)}
+4.	Р’С‹Р±РѕСЂ РёР·РѕР±СЂР°Р¶РµРЅРёСЏ (hB) РєР°Рє С‚РµРєСѓС‰РµРіРѕ РґР»СЏ РєРѕРЅС‚РµРєСЃС‚Р° РІ РїР°РјСЏС‚Рё SelectObject(hCDC,hB)}
+5.	РљРѕРїРёСЂРѕРІР°РЅРёРµ РёР·РѕР±СЂР°Р¶РµРЅРёСЏ РєРѕРЅС‚РµРєСЃС‚Р° РІ РїР°РјСЏС‚Рё (hCDC) РЅР° РєРѕРЅС‚РµРєСЃС‚ СѓСЃС‚СЂРѕР№СЃС‚РІР° (hDC) { BitBlt(...)}
+6.	РЈРґР°Р»РµРЅРёРµ СЃРѕРІРјРµСЃС‚РёРјРѕРіРѕ РєРѕРЅС‚РµРєСЃС‚Р° (hCDC) { DeleteDC(...)}
+7.	РЈРґР°Р»РµРЅРёРµ bitmap`Р° РёР· РїР°РјСЏС‚Рё
+8.	РћСЃРІРѕР±РѕР¶РґРµРЅРёРµ РєРѕРЅС‚РµРєСЃС‚Р° СѓСЃС‚СЂРѕР№СЃС‚РІР° (hDC).
 
-	Между пунктами 4 и 5 происходит рисование в контексте (hCDC) в цикле (4-рисование-5-4-...).
-Пример можно посмотреть в Win32hlp найдя: Capturing an Image
+	РњРµР¶РґСѓ РїСѓРЅРєС‚Р°РјРё 4 Рё 5 РїСЂРѕРёСЃС…РѕРґРёС‚ СЂРёСЃРѕРІР°РЅРёРµ РІ РєРѕРЅС‚РµРєСЃС‚Рµ (hCDC) РІ С†РёРєР»Рµ (4-СЂРёСЃРѕРІР°РЅРёРµ-5-4-...).
+РџСЂРёРјРµСЂ РјРѕР¶РЅРѕ РїРѕСЃРјРѕС‚СЂРµС‚СЊ РІ Win32hlp РЅР°Р№РґСЏ: Capturing an Image
 */
 
 TCHAR szWindowClass	TEXT("Graphics0");
-int nWidth, nHeight;	// ширина и высота рабочего стола и окна
-bool start = true;	// признак первой активизации окна
-HDC hDC;	// дескриптор контекста окна
-void *lpBits0, *lpBits1;	// Указатель на битмап размером с рабочий стол
+int nWidth, nHeight;	// С€РёСЂРёРЅР° Рё РІС‹СЃРѕС‚Р° СЂР°Р±РѕС‡РµРіРѕ СЃС‚РѕР»Р° Рё РѕРєРЅР°
+bool start = true;	// РїСЂРёР·РЅР°Рє РїРµСЂРІРѕР№ Р°РєС‚РёРІРёР·Р°С†РёРё РѕРєРЅР°
+HDC hDC;	// РґРµСЃРєСЂРёРїС‚РѕСЂ РєРѕРЅС‚РµРєСЃС‚Р° РѕРєРЅР°
+void *lpBits0, *lpBits1;	// РЈРєР°Р·Р°С‚РµР»СЊ РЅР° Р±РёС‚РјР°Рї СЂР°Р·РјРµСЂРѕРј СЃ СЂР°Р±РѕС‡РёР№ СЃС‚РѕР»
 
 // Forward declarations of functions included in this code module:
 LRESULT CALLBACK	WndProc(HWND, UINT, WPARAM, LPARAM);
@@ -98,12 +98,12 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 		if ((LOWORD(wParam)==WA_ACTIVE)&&(start)) {
 			ShowWindow(hWnd,SW_MAXIMIZE);
 			!start;
-			hDC = GetWindowDC(NULL);	// получаем дескриптор экрана
+			hDC = GetWindowDC(NULL);	// РїРѕР»СѓС‡Р°РµРј РґРµСЃРєСЂРёРїС‚РѕСЂ СЌРєСЂР°РЅР°
 			lpBits0 = VirtualAlloc(NULL,(sizeof(unsigned long int)*nWidth*nHeight),
-				MEM_RESERVE | MEM_COMMIT,PAGE_READWRITE);	// выделение памяти для битмапа
+				MEM_RESERVE | MEM_COMMIT,PAGE_READWRITE);	// РІС‹РґРµР»РµРЅРёРµ РїР°РјСЏС‚Рё РґР»СЏ Р±РёС‚РјР°РїР°
 			CreateBitmap(nWidth,nHeight,1,32,lpBits0);
 			lpBits1 = VirtualAlloc(NULL,(sizeof(unsigned long int)*nWidth*nHeight),
-				MEM_RESERVE | MEM_COMMIT,PAGE_READWRITE);	// выделение памяти для битмапа
+				MEM_RESERVE | MEM_COMMIT,PAGE_READWRITE);	// РІС‹РґРµР»РµРЅРёРµ РїР°РјСЏС‚Рё РґР»СЏ Р±РёС‚РјР°РїР°
 			CreateBitmap(nWidth,nHeight,1,32,lpBits1);
 		}
 		break;
