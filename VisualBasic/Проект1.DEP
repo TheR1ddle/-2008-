@@ -1,0 +1,16 @@
+[Version]
+Version=1.0.0.0
+
+[Проект1.exe <0009>]
+Dest=$(AppPath)
+Date=09.10.2006
+Time=20:07
+Version=1.0.0.0
+CABFilename=Проект1.CAB
+CABINFFile=Проект1.INF
+Uses1=msvbvm60.dll
+Uses2=oleaut32.dll
+Uses3=olepro32.dll
+Uses4=asycfilt.dll
+Uses5=stdole2.tlb
+Uses6=COMCAT.DLL

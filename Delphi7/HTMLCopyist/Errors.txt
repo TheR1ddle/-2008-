@@ -1,0 +1,5 @@
+Build
+  [Error] MainUnit.pas(58): Not enough actual parameters
+  [Error] MainUnit.pas(65): Not enough actual parameters
+  [Error] MainUnit.pas(71): Not enough actual parameters
+  [Fatal Error] HTMLCopyist.dpr(5): Could not compile used unit 'MainUnit.pas'

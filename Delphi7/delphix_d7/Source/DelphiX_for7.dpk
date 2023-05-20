@@ -1,0 +1,60 @@
+package DelphiX_for7;
+
+{$R *.res}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL ON}
+{$DEBUGINFO ON}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION ON}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO ON}
+{$SAFEDIVIDE ON}
+{$STACKFRAMES ON}
+{$TYPEDADDRESS ON}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST ON}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$IMPLICITBUILD OFF}
+
+requires
+  rtl,
+  vcl,
+  designide,
+  vclactnband,
+  vclx,
+  VclSmp;
+
+contains
+  DAnim in 'DAnim.pas',
+  DIB in 'DIB.pas',
+  DirectX in 'DirectX.pas',
+  DShow in 'DShow.pas',
+  DXClass in 'DXClass.pas',
+  DXConsts in 'DXConsts.pas',
+  DXDraws in 'DXDraws.pas',
+  DXETable in 'DXETable.pas',
+  DXFFBEdit in 'DXFFBEdit.pas' {DelphiXFFEditForm},
+  DXGUIDEdit in 'DXGUIDEdit.pas' {DelphiXGUIDEditForm},
+  DXInptEdit in 'DXInptEdit.pas' {DelphiXInputEditForm},
+  DXInput in 'DXInput.pas',
+  DXPictEdit in 'DXPictEdit.pas' {DelphiXPictureEditForm},
+  DXPlay in 'DXPlay.pas',
+  DXPlayFm in 'DXPlayFm.pas' {DelphiXDXPlayForm},
+  DXReg in 'DXReg.pas',
+  DXRender in 'DXRender.pas',
+  DXSounds in 'DXSounds.pas',
+  DXSprite in 'DXSprite.pas',
+  DXTexImg in 'DXTexImg.pas',
+  DXWaveEdit in 'DXWaveEdit.pas' {DelphiXWaveEditForm},
+  Wave in 'Wave.pas';
+
+end.
+

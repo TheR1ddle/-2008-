@@ -1,0 +1,52 @@
+// ActiveX.idl : type library source for ActiveX Control project.
+
+// This file will be processed by the MIDL compiler tool to
+// produce the type library (ActiveX.tlb) that will become a resource in
+// ActiveX.ocx.
+
+#include <olectl.h>
+#include <idispids.h>
+
+[ uuid(3B1D432E-198C-4559-82BD-C640C0B03A7B), version(1.0),
+  helpfile("ActiveX.hlp"),
+  helpstring("ActiveX ActiveX Control module"),
+  control ]
+library ActiveXLib
+{
+	importlib(STDOLE_TLB);
+
+	//  Primary dispatch interface for CActiveXCtrl
+
+	[ uuid(BC3E0DE6-1602-44A5-A310-9E757E35BCFA),
+	  helpstring("Dispatch interface for ActiveX Control")]
+	dispinterface _DActiveX
+	{
+		properties:
+		methods:
+
+			[id(DISPID_ABOUTBOX)] void AboutBox();
+	};
+
+	//  Event dispatch interface for CActiveXCtrl
+
+	[ uuid(024335C4-763A-468A-AB12-464DB36CB4DA),
+	  helpstring("Event interface for ActiveX Control") ]
+	dispinterface _DActiveXEvents
+	{
+		properties:
+			//  Event interface has no properties
+
+		methods:
+	};
+
+	//  Class information for CActiveXCtrl
+
+	[ uuid(EF462492-1AE8-430E-A9EC-45FEC3EBFF2C),
+	  helpstring("ActiveX Control"), control ]
+	coclass ActiveX
+	{
+		[default] dispinterface _DActiveX;
+		[default, source] dispinterface _DActiveXEvents;
+	};
+
+};

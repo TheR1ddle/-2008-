@@ -1,0 +1,475 @@
+[Closed Files]
+File_0=SourceModule,'C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\Picker\MainUnit.pas',0,1,10,44,18,3,0
+File_1=SourceModule,'C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DAnim.pas',0,1,1,1,1,0,0
+File_2=SourceModule,'C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DIB.pas',0,1,1,1,1,0,0
+File_3=SourceModule,'c:\program files\borland\delphi7\source\vcl\ExtCtrls.pas',0,1,2724,1,2726,0,0
+File_4=SourceModule,'c:\program files\borland\delphi7\source\vcl\Dialogs.pas',0,1,696,1,629,0,0
+File_5=SourceModule,'c:\program files\borland\delphi7\source\vcl\Buttons.pas',0,1,1,1,10,0,0
+File_6=SourceModule,'c:\program files\borland\delphi7\source\vcl\ExtActns.pas',0,1,21,3,27,0,0
+File_7=SourceModule,'c:\program files\borland\delphi7\source\vcl\Forms.pas',0,1,4766,1,4781,0,0
+File_8=SourceModule,'C:\Program Files\Borland\Delphi7\Demos\Db\MastApp\Main.pas',0,1,28,52,98,0,0
+
+[Modules]
+Module0=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DirectX.pas
+Module1=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DShow.pas
+Module2=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXInptEdit.pas
+Module3=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\Wave.pas
+Module4=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXWaveEdit.pas
+Module5=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXTexImg.pas
+Module6=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXSprite.pas
+Module7=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXSounds.pas
+Module8=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXRender.pas
+Module9=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXReg.pas
+Module10=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXPlayFm.pas
+Module11=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXPlay.pas
+Module12=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXPictEdit.pas
+Module13=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXInput.pas
+Module14=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXGUIDEdit.pas
+Module15=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXFFBEdit.pas
+Module16=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXETable.pas
+Module17=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXDraws.pas
+Module18=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXConsts.pas
+Module19=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXClass.pas
+Count=20
+EditWindowCount=1
+PackageWindowCount=1
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DirectX.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DShow.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXInptEdit.pas]
+ModuleType=SourceModule
+FormState=1
+FormOnTop=1
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\Wave.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXWaveEdit.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXTexImg.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXSprite.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXSounds.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXRender.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXReg.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXPlayFm.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXPlay.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXPictEdit.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXInput.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXGUIDEdit.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXFFBEdit.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXETable.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXDraws.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXConsts.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXClass.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DelphiX_for7.dpk]
+FormState=0
+FormOnTop=1
+
+[C:\Program Files\Borland\Delphi7\Projects\ProjectGroup1.bpg]
+FormState=0
+FormOnTop=0
+
+[EditWindow0]
+ViewCount=20
+CurrentView=1
+View0=0
+View1=1
+View2=2
+View3=3
+View4=4
+View5=5
+View6=6
+View7=7
+View8=8
+View9=9
+View10=10
+View11=11
+View12=12
+View13=13
+View14=14
+View15=15
+View16=16
+View17=17
+View18=18
+View19=19
+CodeExplorer=CodeExplorer@EditWindow0
+MessageView=MessageView@EditWindow0
+Create=1
+Visible=1
+State=0
+Left=334
+Top=122
+Width=868
+Height=606
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=860
+ClientHeight=579
+LeftPanelSize=140
+LeftPanelClients=CodeExplorer@EditWindow0
+LeftPanelData=000004000000000000000000000000000000000000000000000100000000000000000C000000436F64654578706C6F726572FFFFFFFF
+RightPanelSize=0
+BottomPanelSize=85
+BottomPanelClients=MessageView@EditWindow0
+BottomPanelData=000004000000000000000000000000000000000000000000000100000000000000000B0000004D65737361676556696577FFFFFFFF
+
+[View0]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DShow.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View1]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DirectX.pas
+CursorX=4
+CursorY=9324
+TopLine=812
+LeftCol=1
+
+[View2]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXClass.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View3]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXConsts.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View4]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXDraws.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View5]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXETable.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View6]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXFFBEdit.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View7]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXGUIDEdit.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View8]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXInptEdit.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View9]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXInput.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View10]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXPictEdit.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View11]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXPlay.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View12]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXPlayFm.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View13]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXReg.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View14]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXRender.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View15]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXSounds.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View16]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXSprite.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View17]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXTexImg.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View18]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DXWaveEdit.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[View19]
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\Wave.pas
+CursorX=1
+CursorY=1
+TopLine=1
+LeftCol=1
+
+[PackageWindow0]
+Create=1
+Visible=1
+State=0
+Left=252
+Top=241
+Width=368
+Height=244
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=360
+ClientHeight=220
+TBDockHeight=244
+LRDockWidth=368
+Dockable=1
+StatusBar=0
+TextLabels=1
+Toolbar=1
+SectionWidth0=150
+SectionWidth1=210
+Module=C:\Documents and Settings\Никита Юрьевич\Мои документы\Компьютер\Програмирование\Программы\Delphi7\delphix_d7\Source\DelphiX_for7.dpk
+
+[Watches]
+Count=0
+
+[Breakpoints]
+Count=0
+
+[AddressBreakpoints]
+Count=0
+
+[Main Window]
+Create=1
+Visible=1
+State=2
+Left=0
+Top=0
+Width=1280
+Height=105
+MaxLeft=-1
+MaxTop=-1
+MaxWidth=1288
+MaxHeight=105
+ClientWidth=1280
+ClientHeight=78
+
+[ProjectManager]
+Create=1
+Visible=1
+State=0
+Left=841
+Top=657
+Width=438
+Height=303
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=430
+ClientHeight=279
+TBDockHeight=303
+LRDockWidth=438
+Dockable=1
+
+[AlignmentPalette]
+Create=1
+Visible=0
+State=0
+Left=200
+Top=107
+Width=156
+Height=82
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=150
+ClientHeight=60
+
+[PropertyInspector]
+Create=1
+Visible=1
+State=0
+Left=-1
+Top=447
+Width=325
+Height=461
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=317
+ClientHeight=437
+TBDockHeight=509
+LRDockWidth=190
+Dockable=1
+SplitPos=138
+ArrangeBy=Name
+SelectedItem=Caption
+ExpandedItems=
+HiddenCategories=
+
+[ObjectTree]
+Create=1
+Visible=1
+State=0
+Left=-3
+Top=106
+Width=190
+Height=340
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=182
+ClientHeight=316
+TBDockHeight=340
+LRDockWidth=190
+Dockable=1
+
+[CodeExplorer@EditWindow0]
+Create=1
+Visible=1
+State=0
+Left=0
+Top=12
+Width=140
+Height=479
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=140
+ClientHeight=479
+TBDockHeight=305
+LRDockWidth=140
+Dockable=1
+
+[MessageView@EditWindow0]
+Create=1
+Visible=1
+State=0
+Left=12
+Top=0
+Width=848
+Height=85
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=848
+ClientHeight=85
+TBDockHeight=85
+LRDockWidth=443
+Dockable=1
+
+[DockHosts]
+DockHostCount=0
+
